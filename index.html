@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Gun Info.com</title>
+    <style>
+        /* --- Apple San Francisco Typographic System --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        body {
+            background-color: #000000; /* Apple Theatre Dark Mode */
+            color: #f5f5f7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Apple-Style Premium Wireframe Wire Box --- */
+        .apple-placeholder {
+            background: linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Sophisticated, subtle Apple X-frame watermark line */
+        .apple-placeholder::before {
+            content: "Best Tech Gun Ranking EVER BOI";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top right, transparent 49.5%, rgba(255,255,255,0.03) 49.5%, rgba(255,255,255,0.03) 50.5%, transparent 50.5%),
+                        linear-gradient(to top left, transparent 49.5%, rgba(255,255,255,0.03) 49.5%, rgba(255,255,255,0.03) 50.5%, transparent 50.5%);
+        }
+
+        /* --- Global Header (Mac/iOS Style Top Bar) --- */
+        header {
+            background: rgba(28, 28, 30, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .apple-logo-mock {
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 4px;
+            opacity: 0.9;
+        }
+        .nav-links-mock {
+            display: flex;
+            gap: 18px;
+        }
+        .nav-link-bar {
+            width: 45px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+        }
+        .header-center {
+            flex: 0 1 380px;
+        }
+        .apple-search {
+            width: 100%;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            border-radius: 8px;
+            padding: 0 12px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+            text-align: center;
+            transition: background 0.2s;
+        }
+        .apple-search:focus {
+            background: rgba(255, 255, 255, 0.15);
+            text-align: left;
+        }
+        .avatar-pfp {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #8e8e93;
+        }
+
+        /* --- Main Page Container Layout --- */
+        .wrapper {
+            max-width: 1440px;
+            width: 100%;
+            margin: 48px auto 0 auto;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 40px;
+        }
+
+        /* --- Primary Player Column --- */
+        .primary-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .hero-video-stage {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 18px; /* Smooth squircle corner */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+        .video-meta-block {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .apple-title-skeleton {
+            width: 75%;
+            height: 28px;
+            background: #ffffff;
+            border-radius: 6px;
+            opacity: 0.95;
+        }
+        .apple-sub-skeleton {
+            width: 20%;
+            height: 14px;
+            background: #8e8e93;
+            border-radius: 4px;
+        }
+        
+        /* Action buttons below player */
+        .action-row {
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 24px;
+        }
+        .apple-pill-btn {
+            height: 36px;
+            width: 90px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        /* --- Description Segment --- */
+        .apple-description-box {
+            background: #1c1c1e;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .desc-line {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+        .desc-line.short { width: 40%; }
+
+        /* --- Sidebar Column (Up Next Stack) --- */
+        .sidebar-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .sidebar-header-line {
+            width: 80px;
+            height: 16px;
+            background: #8e8e93;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+        .sidebar-row-item {
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .sidebar-thumb {
+            width: 140px;
+            height: 78px;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+        .sidebar-meta {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+        }
+        .side-title {
+            width: 90%;
+            height: 12px;
+            background: #fff;
+            border-radius: 3px;
+        }
+        .side-sub {
+            width: 50%;
+            height: 10px;
+            background: #8e8e93;
+            border-radius: 2px;
+        }
+
+        /* --- Responsive Viewport Adaptation --- */
+        @media (max-width: 1024px) {
+            .wrapper {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .sidebar-feed {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Global Top Nav Interface -->
+    <header>
+        <div class="header-left">
+            <h4>Gun sniper rarity</h4>
+            <div class="apple-logo-mock"></div>
+            <div class="nav-links-mock">
+                <div class="nav-link-bar"></div>
+                <div class="nav-link-bar"></div>
+            </div>
+        </div>
+        <div class="header-center">
+            <h4>how much this costs? $132,262.27</h4>
+            <input type="text" class="apple-search" placeholder="search more guns" disabled>
+        </div>
+        <div class="header-right">
+            <h4>Best Tech Gun ranking?</h4>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Interface Layout Canvas -->
+    <div class="wrapper">
+        
+        <!-- Primary Stream Workspace -->
+        <main class="primary-content">
+            <!-- Hero Video Display Stage -->
+            <div class="hero-video-stage">
+                <h4>Best Tech Gun Ranking</h4>
+                <img src="image.png">
+            </div>
+
+            <!-- Video Meta Specifications -->
+            <div class="video-meta-block">
+                <div class="Yeah the best Tech Gun Ranking"></div>
+                <div class="apple-sub-skeleton"></div>
+            </div>
+
+            <!-- Apple Pill Interaction Layout -->
+            <div class="action-row">
+                <div class="apple-pill-btn"></div>
+                <div class="apple-pill-btn"></div>
+                <div class="apple-pill-btn"></div>
+            </div>
+
+            <!-- Metadata Box Panel -->
+            <div class="Yeah the best Tech Gun Ranking">
+                <div class="Yeah the best Tech Gun Ranking"></div>
+                <div class="Yeah the best Tech Gun Ranking"></div>
+                <div class="Yeah the best Tech Gun Ranking"></div>
+            </div>
+        </main>
+
+        <!-- Secondary Up-Next Sidebar Feed -->
+        <aside class="sidebar-feed">
+            <div class="sidebar-header-line"></div>
+            
+            <!-- Loop Structured Mini Cards -->
+            <script>
+                for(let i=0; i<6; i++) 
+                    
+                        <div class="Yeah the best Tech Gun Ranking">
+                            <div class="sidebar-thumb apple-placeholder"></div>
+                            <h5>The best ranking out of this is on of the best of this</h5>
+                            <div class="sidebar-meta">
+                                <div class="Best"></div>
+                                <div class="side-sub"></div>
+                            </div>
+                        </div>
+                    `}
+                }
+            </script>
+        </aside>
+
+    </div>
+
+</body>
+</html>
